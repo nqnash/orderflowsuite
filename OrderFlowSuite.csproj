@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>OrderFlowSuite</AssemblyName>
+    <RootNamespace>OrderFlowSuite</RootNamespace>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <NoWarn>CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Retired: replaced by the standalone MBO DOM Pull/Stack Histogram (~/Claude/DomPullStackHistogram). -->
+    <Compile Remove="DomPullStackHistogram.cs" />
+    <!-- Removed from ATAS 2026-12-06 at user request. -->
+    <Compile Remove="BosRetrace.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="ATAS.Indicators"><HintPath>$(AtasDir)/ATAS.Indicators.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ATAS.Types"><HintPath>$(AtasDir)/ATAS.Types.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="ATAS.DataFeedsCore"><HintPath>$(AtasDir)/ATAS.DataFeedsCore.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OFT.Rendering"><HintPath>$(AtasDir)/OFT.Rendering.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="OFT.Attributes"><HintPath>$(AtasDir)/OFT.Attributes.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Utils.Common"><HintPath>$(AtasDir)/Utils.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="System.Drawing.Common"><HintPath>$(AtasDir)/System.Drawing.Common.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <PropertyGroup>
+    <!-- Default: the ATAS X app bundle on macOS. Override with -p:AtasDir=... -->
+    <AtasDir Condition="'$(AtasDir)'==''">/Applications/ATAS X.app/Contents/MonoBundle</AtasDir>
+  </PropertyGroup>
+</Project>
